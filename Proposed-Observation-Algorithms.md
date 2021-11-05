@@ -54,7 +54,7 @@ Devices hold on to the last frame is a mirror image of issue with the first fram
 
 ---
 
-## The start-up delay should be sufficiently low, i.e., TR [k, 1] â€“ Ti < TSMax
+## The start-up delay should be sufficiently low, i.e., TR [k, 1] – Ti < TSMax
 start_up_delay is calculated on first appear camera frame number after play(). If device display frame 1 before play() then start up delay is measured to frame 2, when there are some frames missing at the beginning the start up delay is measured to the first detected frame.
 
         start_up_delay = (QRa.first_appear_camera_frame_num_after_play * Dr) - ((play_event.camera_frame_num * Dr) - d)
