@@ -144,6 +144,7 @@ Expected mezzanine audio signal is calculate from playout parameter.
 
 ## The playback duration of the playback matches expected duration
 Calculate detected audio duration. Measurement starts from the beginning of first detected audio segment to the finishing time of last detected audio segment. Duration check should consider duration missing either end of playback.
+
         expected_track_duration = cmaf_track_duration - start_missing_duration - ending_missing_duration
         actual_playback_duration = ASn - ASa + audio_sample_length
         actual_playback_duration == expected_track_duration +/- tolerance
