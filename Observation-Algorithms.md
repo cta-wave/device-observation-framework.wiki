@@ -64,9 +64,11 @@ e.g: Low-Latency: Playback over Gaps
 ## The playback duration of the playback matches expected duration
 Some devices display frame 1 before the play event. Measurement starts from a detected frame after the play().
 There are some devices hold on to the last frame until the next test is loaded. Actual playback duration is measured from the first detection time of the first detected frame till the first detection time of the last detected frame. The last frame duration is added to account for the whole duration.
+
         expected_track_duration = cmaf_track_duration - start_missing_frame_duration - ending_missing_frame_duration - frame_duration_prior_to_play
         actual_playback_duration = (QRn.first_appear_camera_frame_num - QRa.first_appear_camera_frame_num) * Dr + last_frame_duration
         actual_playback_duration == expected_track_duration +/- tolerance
+
 Additional tolerance should be considered for the tests where the bigger tolerances should be used.
 
 ---
