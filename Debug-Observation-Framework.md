@@ -38,3 +38,13 @@ python observation_framework.py --input <recording_file> --mode debug --log debu
 ## Observation Framework results and logs
 When running Observation Framework in debugging mode the results will be saved under local directory in "results" folder and debugging logs will be saved under "logs" folder.
 "qr_code_list.csv" contains full detected QR code information which is useful for debugging.
+
+The following information can be found from the QR code log csv file:
+
+* Camera Frame: Camera frame number from the recording where the QR code is detected.
+* Content ID, Media Time, Frame Number, Frame Rate: Information for presented video frame, the information is embedded on video Mezzanine.
+* Test Status, Last Action, Current Time, Delay: Test status from Test Runner and HTML current time with delay in generating QR code. The delay is reported on next status QR code. 
+* Location: QR code position related to the captured screen.
+* Session ID, Test ID: Unique hex code of session ID and test ID which are detected from pre-test QR code. This information is from test runner. 
+
+Observation algorithms are documented here https://github.com/cta-wave/device-observation-framework/wiki/Observation-Algorithms to help debugging. For any missing QR code detection user will need to check from the recording file.
