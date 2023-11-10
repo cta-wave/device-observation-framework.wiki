@@ -1,6 +1,6 @@
 # Video Observation Algorithms
-
 This section defines observation algorithms for each video observation.
+The pyzbar library is used to read embedded QR codes. Recording shall be taken at least twice the frame rate of the displayed content to capture most of the QR codes.
 
 * Detected Mezzanine QR codes: [QRa, QRb, QRc .... QRn]
 * Sample duration in ms of recording: Dr = 1000ms / camera_frame_rate
@@ -10,7 +10,6 @@ This section defines observation algorithms for each video observation.
 * tolerance = 20ms
 
 ## Every frame shall be rendered and the samples shall be rendered in increasing presentation time order
-
 1. check the first frame is rendered.
 
         QRa.mezzanine_frame_num == 1
@@ -33,7 +32,6 @@ This section defines observation algorithms for each video observation.
             QR[i-1].mezzanine_frame_num + 1 == QR[i].mezzanine_frame_num
 
 ### Switching and Splicing test
-
 1. Check the first sample is rendered.
 2. Check the last sample is rendered.
 3. Based on playout parameter work out the switching and splicing point.
@@ -50,7 +48,6 @@ e.g: Low-Latency: Playback over Gaps
 5. Check that the samples shall be rendered and in increasing order from playback start till the gap, and from after the gap till the end of playback.
 
 ### Truncated Playback and Restart
-
 1. Check the first sample is rendered.
 2. Check the last sample is rendered.
 3. Based on playout and second_playout_switching_time parameter works out the switching point.
@@ -62,11 +59,12 @@ e.g: Low-Latency: Playback over Gaps
 9. Check that the samples shall be rendered in increasing order within the same switching block.
 
 ## The playback duration of the playback matches expected duration
-Some devices display frame 1 before the play event. Measurement starts from a detected frame after the play().
-There are some devices hold on to the last frame until the next test is loaded. Actual playback duration is measured from the first detection time of the first detected frame till the first detection time of the last detected frame. The last frame duration is added to account for the whole duration.
+Some devices display frame 1 before and after the play event. Measurement starts from the second detected frame. There are some devices hold on to the last frame until the next test is loaded. Actual playback duration is measured till the first detection time of the last detected frame.
+The first frame duration and the last frame duration is added to account for the whole duration.
+Expected track duration also takes account of the start and ending missing frames.
 
-        expected_track_duration = cmaf_track_duration - start_missing_frame_duration - ending_missing_frame_duration - frame_duration_prior_to_play
-        actual_playback_duration = (QRn.first_appear_camera_frame_num - QRa.first_appear_camera_frame_num) * Dr + last_frame_duration
+        expected_track_duration = cmaf_track_duration - start_missing_frame_duration - ending_missing_frame_duration
+        actual_playback_duration = (QRn.first_appear_camera_frame_num - QRb.first_appear_camera_frame_num) * Dr + first_frame_duration + last_frame_duration
         actual_playback_duration == expected_track_duration +/- tolerance
 
 Additional tolerance should be considered for the tests where the bigger tolerances should be used.
@@ -88,13 +86,14 @@ Test Runner signals "waiting" status when the waiting occurs. Playback waiting d
 ### Truncated Playback and Restart
 Duration checks for each presentation should be observed separately. Start frames adjustment required for 1st presentation while the ending frame adjustment required for 2nd presentation. Playback duration of presentation one should be more than second_playout_switching_time.
 
-## The start-up delay should be sufficiently low, i.e., TR [k, 1] â€“ Ti < TSMax
+## The start-up delay should be sufficiently low, i.e., TR [k, 1] – Ti < TSMax
 start_up_delay is calculated on first appear camera frame number after play(). If device display frame 1 before play() then start up delay is measured to frame 2, when there are some frames missing at the beginning the start-up delay is measured to the first detected frame.
 
         start_up_delay = (QRa.first_appear_camera_frame_num_after_play * Dr) - ((play_event.camera_frame_num * Dr) - d)
         start_up_delay < TSMax
 
 ## The presented sample matches the one reported by the currentTime value within the tolerance of the sample duration
+The currentTime values are detected from test runner status QR codes. Status report interval is much bigger than the sample duration. Therefore, the measurements are made on every different status report instead of each presented sample. It is not able to detect the correct point of when the playback starts in relation to the reported currentTime (e.g: where ct=0.0). The currentTime check is ignored at the beginning where ct=0.0 or correspondingly for random access tests e.g: where ct=random_access_time.
 
         sample_tolerance_in_recording = ct_frame_tolerance * 1000/mezzanine_frame_rate/(1000/camera_frame_rate) = camera_frame_rate/mezzanine_frame_rate
         sample_tolerance = ct_frame_tolerance * 1000/mezzanine_frame_rate
@@ -120,6 +119,7 @@ This observation is similar to start up delay. However, it is measured from appe
 
 # Audio Observation Algorithms
 This section defines observation algorithms for each audio observation.
+Audio recording is to be made jointly with video via a 3.5mm audio jack (or similar) from a device under test. To make audio observations ffmpeg is used to extract audio wave and save it to a .wav file. The pyaudio library is being used to read audio wave data from the file. The audio data is further trimed to remove the leading and trailing audio by detected position of starting and ending audio segments from the recording.
 
 Audio mezzanine is cut into small segments in 20ms. Cross-correlation is used to compare mezzanine with recording and obtain offset timings for each segment from recording. To speed up the calculation only check in the expected neighbourhood of the segment, 500ms sample is taken from the recording file on expected position, instead of finding matches with whole recording file.
 
@@ -132,15 +132,17 @@ Audio mezzanine is cut into small segments in 20ms. Cross-correlation is used to
 * Audio-Video Synchronization tolerance: av_sync_tolerance = [40, -120](CTA-2003)
 
 ## Every sample shall be rendered and the samples shall be rendered in increasing presentation time order
-For each audio segment compare its detected audio segments timings in recording with its media time. If not match, then report the failure.
+For each audio segment compare its detected audio segments timings in recording with its media time. If timings match, then report the pass.
         for ASa to ASn:
                 abs(AS[i] - AS[i].media_time) <= audio_sample_length
+Sometimes samples rendered and in right order but delayed slightly.
+If timings do not matches, check that current segment is in line with two adjacent segments.
 
 ### Random Access Tests
 Expected mezzanine audio signal is calculate from random access point till the end.
 
 ### Splicing tests
-Expected mezzanine audio signal is calculate from playout parameter.
+Expected mezzanine audio signal is calculated based on playout parameter.
 
 ## The playback duration of the playback matches expected duration
 Calculate detected audio duration. Measurement starts from the beginning of first detected audio segment to the finishing time of last detected audio segment. Duration check should consider duration missing either end of playback.
@@ -155,7 +157,7 @@ Expected duration is calculate from random access point till the end.
 ### Splicing tests
 Expected duration is calculate from playout parameter.
 
-## The start-up delay should be sufficiently low, i.e., TR [k, 1] â€“ Ti < TSMax
+## The start-up delay should be sufficiently low, i.e., TR [k, 1] – Ti < TSMax
 start_up_delay is calculated on first detected audio segment after play(). 
 
         start_up_delay = ASa - ((play_event.camera_frame_num * Dr) - d)
@@ -167,19 +169,6 @@ Detected audio segments timings in recording is checked in "Every sample shall b
 
 ---
 
-## The presented sample matches the one reported by the currentTime value within the tolerance of the sample duration
-
-        sample_tolerance = audio_sample_tolerance * audio_sample_length
-
-        target_camera_frame_num_of_ct_event = ct_event.first_seen_camera_frame_num - (ct_event.d / Dr)
-        first_possible_camera_frame_num_of_target = target_camera_frame_num_of_ct_event - CAMERA_FRAME_ADJUSTMENT - sample_tolerance
-        last_possible_camera_frame_num_of_target = target_camera_frame_num_of_ct_event + CAMERA_FRAME_ADJUSTMENT  + sample_tolerance
-
-        for first_possible_camera_frame_num_of_target to last_possible_camera_frame_num_of_target
-                foreach audio_segment that within the range
-                        if audio_segment.media_time == (ct_event.current_time +/- (sample_tolerance + tolerance))
-                                test is PASSED
-
 # Combined Audio and Video Observation Algorithms
 This section defines observation algorithms for combined audio and video observation.
 
@@ -189,11 +178,16 @@ Video and audio observations are separately made, and results are given separate
 ## The playback duration of the playback matches expected duration
 Video and audio observations are separately made, and results are given separately.
 
+## The start-up delay should be sufficiently low, i.e., TR [k, 1] – Ti < TSMax
+Video and audio observations are separately made, and results are given separately.
+
+## The presented sample matches the one reported by the currentTime value within the tolerance of the sample duration
+This is not applicable to audio. Only video observation is made.
+
 ## The presentation starts with the earliest video sample and the audio sample that corresponds to the same presentation time
-This observation is same as "The presented sample matches the one reported by the currentTime value within the tolerance of the sample duration", but the check will be done for the 1st frame.
+Check earliest video sample presentation time matches with HTML starting presentation time. And checks that earliest audio sample presentation time matches the earliest video sample presentation time.
 
 ## Audio-Video Synchronization: The mediaTime of the presented audio sample matches the one reported by the video currentTime value within the tolerance of +40 mS / -120 mS
-
 1. Calculate video offset
 Calculate mean detection time based on 1st and last QR code detection time. For 1st frame it might be rendered before play so take the last detection time while for last frame it might rendered after play stopped so take the first detection time. Calculate offset of detection time and media time for each detection frames. Clean up the offsets to smooth out the video detection limitations.
 
