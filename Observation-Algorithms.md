@@ -133,8 +133,10 @@ Audio mezzanine is cut into small segments in 20ms. Cross-correlation is used to
 
 ## Every sample shall be rendered and the samples shall be rendered in increasing presentation time order
 For each audio segment compare its detected audio segments timings in recording with its media time. If timings match, then report the pass.
+
         for ASa to ASn:
                 abs(AS[i] - AS[i].media_time) <= audio_sample_length
+
 Sometimes samples rendered and in right order but delayed slightly.
 If timings do not matches, check that current segment is in line with two adjacent segments.
 
