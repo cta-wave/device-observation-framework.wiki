@@ -6,5 +6,5 @@ Welcome to the device-observation-framework wiki!
 
 * [Video Observation Algorithms](https://github.com/cta-wave/device-observation-framework/wiki/Observation-Algorithms)
 
-* [How to Jointly Record Audio and Video](https://github.com/cta-wave/device-observation-framework/wiki/How-to-jointly-record-audio-and-video)
+* [How to Jointly Record Audio and Video](https://github.com/cta-wave/device-observation-framework/wiki/How-to-jointly-record-audio-and-video-(§9-tests))
 
