@@ -1,7 +1,6 @@
-# How to jointly record audio and video
-This section defines camera test and recording instruction for combined audio and video synchronization test.
+This section describes how to test your camera, and recording instructions for a combined audio and video synchronization test.
 
-## Recording combined video and audio tests (§9 tests): Camera requirements
+# Camera requirements
 * Audio and video shall be captured jointly. 
     * Video recording shall be set to around 120fps and 1080p Full HD.
     * Audio recording shall be set to 48kHz and 16-bit.
@@ -11,8 +10,8 @@ This section defines camera test and recording instruction for combined audio an
 * The camera should be tested upfront that it can capture audio and video in sync - the following slides detail the procedure to do this.
     * This camera test should be done before running the test suite, and repeated if camera settings are changed.
 
-## Testing the Camera
-### Pre-requisites
+# Testing the Camera
+## Pre-requisites
 * To test that the camera can capture audio and video in-sync you will need:
     * A/V sync test media with “flashes” and “beeps” available from: <insert external link>
     * The following tools installed on you PC:
@@ -24,14 +23,14 @@ This section defines camera test and recording instruction for combined audio an
 * Connect the camera to a power supply or ensure it is fully charged (if running on battery).
 * Set audio volume of device under test (DUT) to a high-level to enable clear recording via the DUT’s wired output.
 
-### 1. Take a recording of the test media
+## 1. Take a recording of the test media
 * Play the A/V sync test media on the PC and record it with the camera.
 * Check the recording using VLC player and MediaInfo to ensure what has been captured is correct:
     * Contains audio recorded jointly with video.
     * Video is clearly captured at around 120fps and 1080p Full HD.
     * Audio is 48kHz and 16-bit.
 
-### 2. Process video
+## 2. Process video
 
 * Use ffmpeg to extract the frames in the recording to images (png format) with the following command:
 ```shell
@@ -57,7 +56,7 @@ Perform this calculation for each of the flashes identified in step 1.
 
 ---
 
-### 3. Process audio
+## 3. Process audio
 * Open the recording file in Sonic Visualizer. 
 * Process only the left channel which is in the top half of the Sonic Visualizer window (see next slide).
 * Find the start of the audio wave for the first “beep” and note down the time.
@@ -70,7 +69,7 @@ Perform this calculation for each of the flashes identified in step 1.
 
 ![image](https://github.com/cta-wave/device-observation-framework/assets/59022223/5aafa459-3af4-4564-beef-3e2ff38b372c)
 
-### 4. Calculate offset 
+## 4. Calculate offset 
 * Finally, calculate the offset between the beep time (from step 3) and the flash time (from step 2.b.).
     * _offset (ms) = beep_time - flash_time_
 * The offset should be within the tolerance [-120,40]ms.
@@ -81,7 +80,7 @@ Perform this calculation for each of the flashes identified in step 1.
     * _Offset_3 = 3912 – 3951 = -39ms (within tolerance)_
     * … …
 
-### Pass or Fail?
+# Pass or Fail?
 * All offsets should be within the tolerance [-120,40]ms. 
     * More consecutive flash-and-beep pairs that meet the requirement will give more confidence in the camera.
 * All flash-and-beep pairs should be in sync within the tolerance (this assumes that the player and device are not introducing an offset): one failure means the camera test has failed. 
