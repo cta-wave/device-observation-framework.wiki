@@ -13,7 +13,7 @@ This section describes how to test your camera, and recording instructions for a
 # Testing the Camera
 ## Pre-requisites
 * To test that the camera can capture audio and video in-sync you will need:
-    * A/V sync test media with “flashes” and “beeps” available from: <insert external link>
+    * A/V sync test media with “flashes” and “beeps” available to download from: [test media](https://dash-large-files.akamaized.net/WAVE/assets/60Hz_SYNC_MEDIA_h264_aac_60s.mp4)
     * The following tools installed on you PC:
         * [ffmpeg](https://ffmpeg.org/download.html) – to process the video to individual frames.
         * [MediaInfo](https://mediaarea.net/en/MediaInfo) – to check the precise frame rate of the recording.
