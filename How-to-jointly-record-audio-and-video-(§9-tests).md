@@ -17,7 +17,7 @@ This section describes how to test your camera, and recording instructions for a
     * The following tools installed on you PC:
         * [ffmpeg](https://ffmpeg.org/download.html) – to process the video to individual frames.
         * [MediaInfo](https://mediaarea.net/en/MediaInfo) – to check the precise frame rate of the recording.
-        * [ffplay](https://ffmpeg.org/download.html) – for playing the test media. This is part of ffmepg package, installing ffmpeg will be default install ffplay.
+        * [ffplay](https://ffmpeg.org/download.html) – for playing the test media. This is part of ffmpegg package, installing ffmpeg will by default install ffplay.
         * [Sonic Visualizer](https://www.sonicvisualiser.org/download.html) – audio processing tool to detect the time at which the beeps occur.
 * Ensure that the PC is not running any other programs while playing the test media.
 * Connect the camera to a power supply or ensure it is fully charged (if running on battery).
@@ -73,7 +73,7 @@ Follow the following steps to process audio to check where the beeps are capture
 ## 4. Calculate offset 
 * Finally, calculate the offset between the beep time (from step 3) and the flash time (from step 2.b.).
     * _offset (ms) = beep_time - flash_time_
-* The offset should be within the tolerance [-120,40]ms.
+* The offset should be within the tolerance [-120, 40]ms.
 * Repeat it for at least 2 more flash and beep pairs in consecutive order. 
 * In the example:
     * _Offset_1 = 1944 – 1971 = -27ms (within tolerance)_
