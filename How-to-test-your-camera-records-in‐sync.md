@@ -22,7 +22,7 @@ This section describes how to test your camera is suitable to be used for WAVE a
     * Audio is 48kHz and 16-bit.
 
 ## 2. Process video
-Follow the following steps to process video to check where the flashes are captured and calculate time in recording. Ignore the flash at the beginning (at 0 second in test media), because some players might have issue to playback first flash correctly at the beginning. 
+Follow the following steps to process video to check where the flashes are captured and calculate time in recording. Ignore the flash at the beginning of the recording (at 0 second in test media), because some players might have issue to playback the first flash correctly. 
 * Use ffmpeg to extract the frames in the recording to images (png format) with the following command:
 ```shell
     ffmpeg -i .\<file_name>.MP4 %04d.png
