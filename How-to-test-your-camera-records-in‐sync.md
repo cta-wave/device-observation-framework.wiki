@@ -2,6 +2,7 @@ This section describes how to test your camera is suitable to be used for WAVE a
 
 # Testing the Camera
 ## Pre-requisites
+* Ensure you have followed the audio set-up instructions [here](https://github.com/cta-wave/device-observation-framework/wiki/How-to-jointly-record-audio-and-video-(audio-only-%C2%A78-tests-and-%C2%A79-tests).
 * To test that the camera can capture audio and video in-sync you will need:
     * A/V sync test media with “flashes” and “beeps” available to download from: [test media](https://dash-large-files.akamaized.net/WAVE/assets/60Hz_SYNC_MEDIA_h264_aac_60s.mp4)
     * The following tools installed on you PC:
