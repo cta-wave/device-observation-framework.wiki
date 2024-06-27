@@ -8,6 +8,6 @@ Welcome to the device-observation-framework wiki!
 
 * [How to Jointly Record Audio and Video](https://github.com/cta-wave/device-observation-framework/wiki/How-to-jointly-record-audio-and-video-(audio-only-%C2%A78-tests-and-%C2%A79-tests))
 
-* [How to Test Camera Can Record in Sync](https://github.com/cta-wave/device-observation-framework/wiki/How-to-test-your-camera-records-in%E2%80%90sync)
+* [How to test your camera records in‐sync](https://github.com/cta-wave/device-observation-framework/wiki/How-to-test-your-camera-records-in%E2%80%90sync)
 
 
