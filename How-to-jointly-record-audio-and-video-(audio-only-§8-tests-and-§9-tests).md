@@ -10,16 +10,16 @@ This section describes recording instructions for audio only §8 tests and combi
 # How to take clear audio recordings
 * Wired audio recording shall be used. 
 * With non-wired recording it is difficult to meet the WAVE test requirements: test environment noise and echo will lead to unnecessary failures; it is also likely to cause out-of-sync issues due to the distance between the speaker of the device under test and camera microphone.
-* The camera should be tested upfront that it can capture audio and video in sync - see [this page](https://github.com/cta-wave/device-observation-framework/wiki/How-to-test-your-camera-records-in%E2%80%90sync)
+* The camera should be tested upfront that it can capture audio and video in sync - see [How-to-test-your-camera-records-in‐sync](https://github.com/cta-wave/device-observation-framework/wiki/How-to-test-your-camera-records-in%E2%80%90sync).
 
 ## How to record audio from DUT
 
-* DUT has an audio output: Use 3.5mm audio cable to connect DUT to a camera mic input.
+* DUT has an audio output: Use 3.5mm audio cable to connect DUT to camera audio-in.
 
 ![audio-cable](https://github.com/cta-wave/device-observation-framework/assets/59022223/3337abf5-88af-4dd5-94e7-6598dee1ead7)
 
 * DUT has NO audio output: 
-    * can be recorded via HDMI ARC: HDMI ARC Audio TV Adapter is required together with an HDMI cable connected with a DUT and 3.5mm audio cable which connects to a camera mic input.
+    * can be recorded via HDMI ARC: HDMI ARC Audio TV Adapter is required. Connect the DUT to the adapter with an HDMI cable, then the adapter to the camera by 3.5mm audio cable.
 
 ![audio-adapter](https://github.com/cta-wave/device-observation-framework/assets/59022223/06a7c17a-846c-4dd5-a289-9885157f5a6a)
 
