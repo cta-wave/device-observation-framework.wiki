@@ -10,7 +10,7 @@ This section describes recording instructions for audio only §8 tests and combi
 # How to take clear audio recordings
 * Wired audio recording shall be used. 
 * With non-wired recording it is difficult to meet the WAVE test requirements: test environment noise and echo will lead to unnecessary failures; it is also likely to cause out-of-sync issues due to the distance between the speaker of the device under test and camera microphone.
-* The camera should be tested upfront that it can capture audio and video in sync - the following slides detail the procedure to do this. (see [How-to-test-camera-can-record-in-sync](https://github.com/cta-wave/device-observation-framework/wiki/How-to-test-your-camera-records-in-Sync))
+* The camera should be tested upfront that it can capture audio and video in sync - the following slides detail the procedure to do this. (see [How-to-test-camera-can-record-in-sync](https://github.com/cta-wave/device-observation-framework/wiki/How-to-test-your-camera-records-in%E2%80%90sync))
 
 ## How to record audio from DUT
 
