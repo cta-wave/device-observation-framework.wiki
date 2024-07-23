@@ -23,5 +23,12 @@ This section describes recording instructions for audio only §8 tests and combi
 
 ![audio-adapter](https://github.com/cta-wave/device-observation-framework/assets/59022223/06a7c17a-846c-4dd5-a289-9885157f5a6a)
 
+The DUT should be configured to ensure that:
+
+The digital audio out is uncompressed stereo (not bitstream).
+The digital audio out is configured to be in sync with video (normally the default).
+The correct audio output is selected (ARC and S/PDIF outputs can be mutually exclusive on some devices).
+If using ARC, both ARC and HDMI CEC functionality should be enabled, as CEC is required to initiate ARC.
+
    
 
