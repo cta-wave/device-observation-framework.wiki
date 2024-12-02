@@ -25,7 +25,7 @@ This section describes how to test your camera is suitable to be used for WAVE a
 Follow the following steps to process video to check where the flashes are captured and calculate time in recording. Ignore the flash at the beginning of the recording (at 0 second in test media), because some players might have issue to playback the first flash correctly. 
 * Use ffmpeg to extract the frames in the recording to images (png format) with the following command:
 ```shell
-    ffmpeg -i .\<file_name>.MP4 %04d.png
+    ffmpeg -i .\<file_name>.MP4 -vsync 0 %04d.png
 ```
 * Open the file explore that contains extracted images and locate to the images where "flash" is captured. When the "flash" is captured, the image changes from black to grey to bright white then back to grey to black.
 * Find the first image with grey and note the file name (frame number) e.g. 234 in the capture below.
