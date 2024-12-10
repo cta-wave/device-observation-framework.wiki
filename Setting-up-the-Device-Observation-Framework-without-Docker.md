@@ -151,4 +151,4 @@ shell
 python observation_framework.py --input D:\device-observation-framework-main\recording_file_name.mp4
 ```
 
-Further information about running the Observation Framework can be found [here](README.md#running-the-device-observation-framework).
+Further information about running the Observation Framework can be found [here](https://github.com/cta-wave/device-observation-framework/blob/main/README.md#additional-options).
