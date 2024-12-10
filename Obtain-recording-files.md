@@ -2,19 +2,12 @@
 
 The Observation Framework operates on camera recordings of the device's screen whilst running tests under the Test Runner. These test materials contain QR codes which must be accurately captured for the Observation Framework to interpret.
 
----
-
-**NOTE**
-Audio observations are not in scope for the initial release, however Section 9 tests have been already generated with the correct audio content. It is recommended that users DO NOT capture audio, by either turning off the audio recording on the camera or muting the device before recording a test. Observation results will show "NOT_RUN" in this case. However, when the correct audio is being recorded jointly with video, the Observation Framework processes audio observations, and the observation results will show either "PASS" or "FAIL".
-
----
-
 ### Camera requirements
-For the Phase 1 Observation Framework a variety of cameras should be suitable. (**NOTE:** this will **not** be the case for Phase 2 which will likely require very specific camera model(s)... TBD.)
+For the Phase 1 Observation Framework a variety of cameras should be suitable. (**NOTE:** this will **not** be the case for Phase 2 which will likely require very specific camera model(s). TBD.)
 
 The camera's requirements are:
 * produces an output recording file in a format compatible with the OpenCV library (typically a .mp4 or .mov format). Domestic cameras from Sony, Canon, GoPro have been tried and all produced OpenCV compatible output.
-* support recordings at a minimum of 119 frames per second at full HD.
+* support recordings at least ~120 frames per second at full HD or 720p is suitable if capturing a big screen devices such as a TV.
 * sufficient quality lens/sensor to allow sharp QR code capture at low resolutions on the smallest screen device to be tested. Note that small screen devices such as mobile phones will be more demanding than a For example a large screen TV device.
 
 ### Recording environment set up
@@ -43,3 +36,28 @@ helps Device Observation Framework to process faster and give test results quick
 The QR codes outlined in GREEN were successfully decoded. Those outlined in RED failed to be decoded:
 
 ![good_and_bad_capture_example](https://github.com/user-attachments/assets/fd8bcd09-2084-45de-af26-8eaa60b3deae)
+
+# How to verify the camera setup
+The camera should be verified and calibrated before being used to capture the test. An unreliable camera or incorrect settings may lead to unreliable results.
+
+## Video only tests
+For the initial set up, we recommend a user try to run a sequential track playback test.
+
+From Test Runner select and run the "*/<selected_tests_group>/sequential-track-playback__stream__.html*" test. (See Test Runner documentation for how to run tests: https://github.com/cta-wave/dpctf-test-runner and https://web-platform-tests.org/running-tests/ ). 
+
+Once the recording is taken, the following steps should be followed to verify the camera setup and the recording:
+* Try playing back the recording to check that the full duration of the test session is recorded. 
+* The recording captured full clear QR codes. Nothing obscured the screen, there is no blur in the QR codes, and they are not too dim or too bright. The focus is stable for the whole duration of the recording.
+* Try to run the OF with the recording, and there shall be no exceptions or error raised by OF. When the camera/device set up does not meet the requirement, which makes it unable to capture clear QR codes, the following exceptions will be raised by OF. 
+
+```shell
+At camera frame N there were X consecutive camera frames where no mezzanine QR codes were detected. Device Observation Framework is exiting, and the remaining tests are not observed.
+```
+* Check the observation result. If there are a lot of missing frames reported, we recommend user to look at the recording manually to observe whether the reported missing frames are actually missing from the recording. This can be done by jumping to any of the previous frames, which are close to the target frame, then go frame by frame. If the reported missing frame is present in the recording, the set up can be improved slightly to get a better recording.
+
+Above steps can be repeated, if necessary, in order to find the best set up for the selected device and the camera. For small screen devices, such as a mobile phone, it is more difficult to find the good set up. A better camera or a better lens, such as a micro lens which can capture small details, might be required for testing on smaller screen devices.
+
+## Tests contains audio (audio only tests and video and audio combined tests)
+How to verify your camera, and recording instructions for a combined audio and video synchronization test can be found [How-to-jointly-record-audio-and-video](https://github.com/cta-wave/device-observation-framework/wiki/How-to-jointly-record-audio-and-video-(%C2%A79-tests)).
+
+
