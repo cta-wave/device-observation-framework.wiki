@@ -10,18 +10,43 @@ This section describes how to test your camera is suitable to be used for WAVE a
         * [MediaInfo](https://mediaarea.net/en/MediaInfo) – to check the precise frame rate of the recording.
         * [ffplay](https://ffmpeg.org/download.html) – for playing the test media. This is part of ffmepg package, installing ffmpeg will be default install ffplay.
         * [Sonic Visualizer](https://www.sonicvisualiser.org/download.html) – audio processing tool to detect the time at which the beeps occur.
-* Ensure that the PC is not running any other programs while playing the test media.
+* Ensure that no other programs are running on the PC while playing the test media. This helps prevent any synchronization issues that might be caused by the media player or the PC's performance.
 * Connect the camera to a power supply or ensure it is fully charged (if running on battery).
-* Set audio volume of device under test (DUT) to a high-level to enable clear recording via the DUT’s wired output.
+* Set the audio volume of the Device Under Test (DUT) to a high level to ensure clear recording through its wired output.
 
-## 1. Take a recording of the test media
+## Capture a Test Media Recording for Calibration
 * Play the A/V sync test media on the PC using ffplay and record it with the camera.
 * Check the recording using ffplay and MediaInfo to ensure what has been captured is correct:
     * Contains audio recorded jointly with video.
     * Video is clearly captured at around 120fps and 1080p Full HD.
     * Audio is 48kHz and 16-bit.
 
-## 2. Process video
+## Automated calibration
+### Running calibration script
+camera_calibration_helper.py" is a script that automates the manual camera calibration process by providing a test media recording and generating calibration information such as PASS|WARNING|ERROR, including the average offset in milliseconds.
+```
+cd device-observation-framework
+python .\camera_calibration_helper.py --calibration <file>
+```
+e.g:
+```
+python .\camera_calibration_helper.py --calibration D:\device-observation-framework-main\calibration_recording_file_name.mp4
+```
+### Configuration
+If there are issues detecting flashes and beeps correctly, the thresholds can be adjusted for better results. The calibration thresholds can be adjusted from config.ini file [CALIBRATION] section.
+
+e.g:
+```
+# Flash threshold (adjust if need)
+flash_threshold = 150
+# audio beep threshold (adjust if need)
+beep_threshold = 0.3
+```
+
+## Manual calibration
+Manual checks is helpful to debug when 'camera_calibration_helper.py' unable to detect flashes and beeps correctly.
+
+### Process video
 Follow the following steps to process video to check where the flashes are captured and calculate time in recording. Ignore the flash at the beginning of the recording (at 0 second in test media), because some players might have issue to playback the first flash correctly. 
 * Use ffmpeg to extract the frames in the recording to images (png format) with the following command:
 ```shell
@@ -47,7 +72,7 @@ Perform this calculation for each of the flashes identified in step 1.
 
 ---
 
-## 3. Process audio
+## Process audio
 Follow the following steps to process audio to check where the beeps are captured and calculate time in recording. Ignore the beep at the beginning (at 0 second in test media), because some players might have issue to playback first beep correctly at the beginning.
 * Open the recording file in Sonic Visualizer. 
 * Process only the left channel which is in the top half of the Sonic Visualizer window (see next slide).
@@ -61,7 +86,7 @@ Follow the following steps to process audio to check where the beeps are capture
 
 ![image](https://github.com/cta-wave/device-observation-framework/assets/59022223/5aafa459-3af4-4564-beef-3e2ff38b372c)
 
-## 4. Calculate offset 
+## Calculate offset 
 * Finally, calculate the offset between the beep time (from step 3) and the flash time (from step 2.b.).
     * _offset (ms) = beep_time - flash_time_
 * The offset should be within the tolerance [-120,40]ms.
@@ -72,12 +97,19 @@ Follow the following steps to process audio to check where the beeps are capture
     * _Offset_3 = 3912 – 3951 = -39ms (within tolerance)_
     * … …
 
-# Pass or Fail?
-* All offsets should be within the tolerance [-120, 40]ms. 
-    * More consecutive flash-and-beep pairs that meet the requirement will give more confidence in the camera.
-* All flash-and-beep pairs should be in sync within the tolerance (this assumes that the player and device are not introducing an offset): one failure means the camera test has failed. 
-* If there are one or more failures:
-    * Play the recording back on ffplay to check if there are any system sounds (notifications from emails etc.) recorded at the point of failure. 
+# Pass or Fail
+* Pass or Fail is determined based on the assumption that the player and device are not introducing any offset.
+* Automated calibration will give detailed information of PASS|ERROR|WARNING together with message explaining.
+* The first and last flash/beep pairs can be ignored, as some players or PCs may have issues with the beginning and end of playback.
+* The average offsets must be within the maximum tolerance of ±200ms. If the offsets exceed this tolerance, the camera cannot be used.
+* The average offsets should be within a small tolerance of ±20ms for the camera to be considered best for use.
+* The average offsets between ±20ms and ±200ms are acceptable for the camera, as long as the offset is applied to the observation framework.
+* If not all flash and beep pairs are captured together (e.g., missing flashes or beeps), the camera can still be used, but it may cause issues.
+* If fail:
+    * Play the recording back to check if there are any system sounds (notifications from emails etc.) recorded at the point of failure. 
     * We suggest to repeat test multiple times before deeming the camera unsuitable for running the WAVE test. Playing the A/V sync test content on another PC/device (a TV can be used) or with another player will help to rule out the device/player as the cause of offset failure.
-* If the same camera fails multiple tests, then it cannot be used as it will cause false results from the Observation Framework.
+    * Check the camera status, such as ensuring the battery is not low, and adjust settings as needed, for example turn off any unnecessary features.
+* If the same camera fails multiple attempts, then it cannot be used as it will cause false results from the Observation Framework.
 
+# IMPORTANT
+Once the camera is calibrated, save the recording and pass it to the Observation Framework by adding '--calibration <file>' when running the process. This will apply the calculated offset to the framework. Ensure that the camera status and settings are maintained while using it to capture the WAVE test. If any changes occur, re-calibration will be required.
