@@ -1,6 +1,5 @@
-This section describes how to test your camera is suitable to be used for WAVE audio testing. For §8 audio-only tests and §9 combined audio and video tests the camera is required to record audio and video jointly and the recording must be in sync. There should not be a large offset in the joint recording as this might cause false negative results. Please follow these instructions to test your camera before running the test suite, and it is recommended to repeat this test if camera settings/set-up are changed.
+This section describes how to test your camera is suitable to be used for WAVE audio testing. For §8 audio-only tests and §9 combined audio and video tests the camera is required to record audio and video jointly and the recording must be in sync. There should not be a large offset in the joint recording as this might cause false negative results. Please follow these instructions to test your camera before running the test suite, and it is important to repeat this test if camera settings/set-up are changed.
 
-# Testing the camera
 ## Pre-requisites
 * Ensure you have followed the audio set-up instructions [here](https://github.com/cta-wave/device-observation-framework/wiki/How-to-jointly-record-audio-and-video-(audio-only-%C2%A78-tests-and-%C2%A79-tests)).
 * To test that the camera can capture audio and video in-sync you will need:
@@ -11,12 +10,12 @@ This section describes how to test your camera is suitable to be used for WAVE a
         * [ffplay](https://ffmpeg.org/download.html) – for playing the test media. This is part of ffmepg package, installing ffmpeg will be default install ffplay.
         * [Sonic Visualizer](https://www.sonicvisualiser.org/download.html) – audio processing tool to detect the time at which the beeps occur.
 * Ensure that no other programs are running on the PC while playing the test media. This helps prevent any synchronization issues that might be caused by the media player or the PC's performance.
+* Set the audio volume of the PC to a high level to ensure clear recording through its wired output.
 * Connect the camera to a power supply or ensure it is fully charged (if running on battery).
-* Set the audio volume of the Device Under Test (DUT) to a high level to ensure clear recording through its wired output.
 
 ## Record test media for calibration
 * Play the A/V sync [test media](https://dash-large-files.akamaized.net/WAVE/assets/60Hz_SYNC_MEDIA_h264_aac_60s.mp4) on the PC using ffplay and record it with the camera.
-* Check the recording using ffplay and MediaInfo to ensure what has been captured is correct:
+* Check the recording using ffplay and MediaInfo to ensure what has been captured is correct i.e.:
     * Contains audio recorded jointly with video.
     * Video is clearly captured at around 120fps and 1080p Full HD.
     * Audio is 48kHz and 16-bit.
@@ -91,9 +90,9 @@ Follow the following steps to process audio to check where the beeps are capture
     * _Offset_3 = 3912 – 3951 = -39ms (within tolerance)_
     * … …
 
-# Pass or Fail?
+## Pass or Fail?
 * Pass or Fail is determined based on the assumption that the player and device are not introducing any offset.
-* Automated calibration will give detailed information of PASS|ERROR|WARNING with an explanatory message.
+* Automated calibration will give detailed information of `PASS|ERROR|WARNING` with an explanatory message.
 * The first and last flash/beep pairs can be ignored, as some players or PCs may have issues with the beginning and end of playback.
 * The average offset must be within the maximum tolerance of ±200ms. If the offset exceeds this tolerance, the camera cannot be used.
 * The average offset should be within a small tolerance of ±20ms for the camera to be considered good.
@@ -105,7 +104,7 @@ Follow the following steps to process audio to check where the beeps are capture
     * Check the camera status, such as ensuring the battery is not low, and adjust settings as needed, for example turn off any unnecessary features.
     * If the same camera fails multiple attempts, then it cannot be used as it will cause false results from the Observation Framework.
 
-# **IMPORTANT**
-Once the camera is calibrated, save the recording and pass it to the Observation Framework by adding '--calibration <file>' when running the process. This will apply the calculated offset to the framework.
+## IMPORTANT
+Once the camera is calibrated, save the recording and pass it to the Observation Framework by adding `--calibration <file>` when running the process. This will apply the calculated offset to the framework.
 
-Ensure that the camera status and settings do not change while using it to capture the WAVE tests. If any changes do occur, re-calibration is required.
+Ensure that the camera settings/set-up do not change while using it to capture the WAVE tests. If any changes do occur, re-calibration is required.
