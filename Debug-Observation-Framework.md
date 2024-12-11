@@ -1,13 +1,12 @@
-# Debug Observation Framework
+This section provide information about debugging the Device Observation Framework.
 
-This section defines information of debugging device Observation Framework.
-Device Observation Framework must be run with access to the Test Runner so that it will send observation result to it. To help debugging there is an option available to run Observation Framework in debugging mode which is without Test Runner in this case the observation results will be saved in a local folder.  
+The Device Observation Framework must be run with access to the Test Runner so that it can send the observation results to it. To help debugging there is an option to run the Observation Framework in debugging mode without access to the Test Runner; in this case the observation results will be saved in a local folder.  
 
 ---
 
 **NOTE**
 
-Running the Observation Framework in debugging mode should be used carefully and use it only for debugging purpose.
+Running the Observation Framework in debugging mode should be used carefully and only for debugging purpose.
 
 ---
 
