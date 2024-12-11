@@ -35,7 +35,7 @@ The QR codes outlined in GREEN were successfully decoded. Those outlined in RED 
 
 ![good_and_bad_capture_example](https://github.com/user-attachments/assets/fd8bcd09-2084-45de-af26-8eaa60b3deae)
 
-# How to verify the camera setup
+## How to verify the camera setup
 The camera should be verified and calibrated before being used to capture the test. An unreliable camera or incorrect settings may lead to unreliable results.
 
 ## Video only tests
