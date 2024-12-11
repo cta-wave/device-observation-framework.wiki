@@ -1,5 +1,5 @@
-When new tests are added to the **dcptf-tests** repository, support for these will also need adding to the Observation Framework.
-The scale of changes required will depend on how much the new tests diverge from existing tests.
+When new tests are added to the **dcptf-tests** repository, support for these will also need to be added to the Observation Framework.
+The scale of changes required will depend on how much the new tests diverge from existing tests, as follows.
 
 ## When test and observations are the same as an existing test
 For example, the '*playback-of-encrypted-content*' test uses the same Observation Framework test code and observations as the (unencrypted) '*sequential_track_playback*' test.
