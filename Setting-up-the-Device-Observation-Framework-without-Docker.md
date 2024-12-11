@@ -2,17 +2,21 @@ The Device Observation Framework can be installed **without Docker** as follows.
 
 ## Installation
 
-The Observation Framework can be installed on the same machine as the Test Runner or on a different PC within the local network. The Test Runner should be accessible via a URL or IP address.
-Test Runner is deployed as a service running inside a Docker container.
+The Observation Framework can be installed on the same machine as the Test Runner or on a different PC within the local network. The Test Runner should be accessible via a URL or IP address. Test Runner is deployed as a service running inside a Docker container.
+
 The Observation Framework can be installed outside of Docker or Docker Desktop and run outside of the Docker from the Windows command line.
+
 Make sure that the command line or PowerShell that is used for running the Observation Framework is not inside the Docker or Docker Desktop.
-The instructions for setting up the Observation Framework without Docker are documented here.
 
 ⚠️ This Observation Framework release has been tested on Ubuntu 22.04 LTS and Windows 11. However, as per the Test Runner, it is highly recommended to use Linux for production purposes. Setting up on Windows is possible, but the environment must be correctly configured for Python and the required packages.
 
 ## Updating System Environment for Windows
 
-There are a number of points in these instructions that will direct you to add the necessary path(s) to Windows System Variables under the PATH entry. You will need to add the Path(s) to the folder(s) that will contain the WAVE Test Suite files you will create, Python, Docker Desktop, ZBar and any others as noted in these instructions. This is so the system knows where to find them. There may be additional Paths required. When a command returns an error such as "file not found" check to see if the Path is in the Environment System Variables under "PATH". If not, add the missing Path. 
+There are a number of points in these instructions that will direct you to add the necessary path(s) to Windows System Variables under the PATH entry.
+
+You will need to add the Path(s) to the folder(s) that will contain the WAVE Test Suite files you will create, Python, Docker Desktop, ZBar and any others as noted in these instructions, so the system knows where to find them. There may be additional Paths required. 
+
+When a command returns an error such as "file not found" check to see if the Path is in the Environment System Variables under "PATH". If not, add the missing Path. 
 
 To add to or modify the System Environment Variables. 
 1.	Follow the instructions in the various ReadMe files for Windows, not Unix/Linux or Mac OS X.
@@ -38,9 +42,11 @@ https://sourceforge.net/projects/zbar/files/zbar/0.10/zbar-0.10-setup.exe/downlo
 ```
 ⚠️ If you see an 'ImportError' when importing zbar on Windows you will most likely need the [Visual C++ Redistributable Packages for Visual Studio 2013](https://www.microsoft.com/en-US/download/details.aspx?id=40784). Install 'vcredist_x64.exe' if using 64-bit Python, 'vcredist_x86.exe' if using 32-bit Python.
 
-After installation of zbar, add the PATH to the system environment variables.
-Also install ffmpeg and add the PATH to the system environment variables.
-For adding PATH to the system environment variables see above "Updating System Environment for Windows".
+After installation of zbar, [add the PATH](https://github.com/cta-wave/device-observation-framework/wiki/Setting-up-the-Device-Observation-Framework-without-Docker/_edit#updating-system-environment-for-windows) to the system environment variables.
+
+Also install ffmpeg and [add the PATH](https://github.com/cta-wave/device-observation-framework/wiki/Setting-up-the-Device-Observation-Framework-without-Docker/_edit#updating-system-environment-for-windows) to the system environment variables.
+
+
 
 **For Mac OS X**:
 ```
