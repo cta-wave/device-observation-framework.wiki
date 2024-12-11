@@ -1,6 +1,4 @@
-# Setting up the Device Observation Framework without Docker
-
-The Device Observation Framework can also be installed **without Docker** as follows.
+The Device Observation Framework can be installed **without Docker** as follows.
 
 ## Installation
 
