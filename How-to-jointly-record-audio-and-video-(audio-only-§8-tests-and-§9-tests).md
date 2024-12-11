@@ -1,13 +1,13 @@
 This section describes recording instructions for audio only §8 tests and combined audio and video §9 tests.
 
-# Camera requirements
+## Camera requirements
 * Audio and video shall be captured jointly. 
     * Video recording shall be set to around 120fps and 1080p Full HD.
     * Audio recording shall be set to 48kHz and 16-bit.
 * Video capture instructions should be followed carefully (see [How-to-take-clear-recordings](https://dash-large-files.akamaized.net/WAVE/assets/How-to-take-clear-recordings-v3.pptx)).
 * Audio capture instructions should be followed carefully which is presented below.
 
-# How to take clear audio recordings
+## How to take clear audio recordings
 * Wired audio recording shall be used. 
 * With non-wired recording it is difficult to meet the WAVE test requirements: test environment noise and echo will lead to unnecessary failures; it is also likely to cause out-of-sync issues due to the distance between the speaker of the device under test and camera microphone.
 * The camera should be tested upfront that it can capture audio and video in sync - see [How-to-test-your-camera-records-in‐sync](https://github.com/cta-wave/device-observation-framework/wiki/How-to-test-your-camera-records-in%E2%80%90sync).
