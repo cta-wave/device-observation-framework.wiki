@@ -1,5 +1,3 @@
-# Obtain recording files
-
 The Observation Framework operates on camera recordings of the device's screen whilst running tests under the Test Runner. These test materials contain QR codes which must be accurately captured for the Observation Framework to interpret.
 
 ### Camera requirements
