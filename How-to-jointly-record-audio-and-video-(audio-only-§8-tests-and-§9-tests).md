@@ -1,4 +1,4 @@
-This section describes recording instructions for audio only §8 tests and combined audio and video §9 tests.
+This page describes recording instructions for audio only §8 tests and combined audio and video §9 tests.
 
 ## Camera requirements
 * Audio and video shall be captured jointly. 
