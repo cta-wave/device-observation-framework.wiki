@@ -9,7 +9,7 @@ The pyzbar library is used to read embedded QR codes. Recording shall be taken a
 * A FIXED arbitrary value equivalent to calculate a half of the recording frame: CAMERA_FRAME_ADJUSTMENT = 0.5
 * tolerance = 20ms
 
-**Every frame shall be rendered and the samples shall be rendered in increasing presentation time order**
+### Every frame shall be rendered and the samples shall be rendered in increasing presentation time order
 1. check the first frame is rendered.
 
         QRa.mezzanine_frame_num == 1
@@ -31,23 +31,21 @@ The pyzbar library is used to read embedded QR codes. Recording shall be taken a
         for QRb to QRn:
             QR[i-1].mezzanine_frame_num + 1 == QR[i].mezzanine_frame_num
 
-**Switching and Splicing test**
+#### Switching and Splicing test
 1. Check the first sample is rendered.
 2. Check the last sample is rendered.
 3. Based on playout parameter work out the switching and splicing point.
 4. Based on step 3 check the ending frame and starting frame at the switching and splicing point.
 5. Check that the samples shall be rendered in increasing order with in the same switching and splicing block.
 
-### Play back with gaps test 
-e.g: Low-Latency: Playback over Gaps
-
+#### Play back with gaps test e.g.: Low-Latency: Playback over Gaps
 1. Check the first sample is rendered.
 2. Check the last sample is rendered.
 3. Based parameters work out the start and end point of the gap.
 4. Based on step 3 check the ending frame and starting frame at the gap. Tolerance required to be considered before the gap start. However, no tolerance is expected after the end of the gap.
 5. Check that the samples shall be rendered and in increasing order from playback start till the gap, and from after the gap till the end of playback.
 
-### Truncated Playback and Restart
+#### Truncated Playback and Restart
 1. Check the first sample is rendered.
 2. Check the last sample is rendered.
 3. Based on playout and second_playout_switching_time parameter works out the switching point.
@@ -76,14 +74,14 @@ Devices hold on to the last frame is a mirror image of issue with the first fram
 
 ---
 
-### Test with waiting in playback
+#### Test with waiting in playback
 e.g: Buffer Underrun and Recovery
 Test Runner signals "waiting" status when the waiting occurs. Playback waiting duration is calculated from 1st detection of "waiting" status (waiting_start_time) till it changes back to "playing" (playing_start_time). However, "waiting" status before the playback start should be ignored. Total waiting duration should take into account of the testing limitations, the status QR code detection might be delayed  for 1000/camera_frame_rate. Then expected_track_duration should be adjusted to add detected waiting duration.
 
         min_gap_duration += playing_start_time - waiting_start_time - 1000/camera_frame_rate
         max_gap_duration += playing_start_time - waiting_start_time + 1000/camera_frame_rate
 
-### Truncated Playback and Restart
+#### Truncated Playback and Restart
 Duration checks for each presentation should be observed separately. Start frames adjustment required for 1st presentation while the ending frame adjustment required for 2nd presentation. Playback duration of presentation one should be more than second_playout_switching_time.
 
 ### The start-up delay should be sufficiently low, i.e., TR [k, 1] – Ti < TSMax
@@ -107,11 +105,11 @@ The currentTime values are detected from test runner status QR codes. Status rep
                         if mezzanine_qr_code.media_time == (ct_event.current_time +/- (sample_tolerance + tolerance))
                                 test is PASSED
 
-### For the splicing test the actual media time is calculated by adding previous period duration
+#### For the splicing test the actual media time is calculated by adding previous period duration
         previous_period is calculated based on playout parameter from the TR.
         mezzanine_qr_code.media_time[i] = mezzanine_qr_code.media_time[i] + previous_period
 
-### For the Low-Latency (1): Initialization test 
+#### For the Low-Latency (1): Initialization test 
 The current time checks for "playing", "play", "current time = 0.0" is ignored. This is because the "playing" will change to "waiting" and 1st frame won't be rendered until successfully appending the first CMAF fragment.
 
 ### Measure the time between the successful appending of the first CMAF chunk that exceeded min_buffer_duration and the first media sample being visible or audible. This value shall be compared against render_threshold.
@@ -140,10 +138,10 @@ For each audio segment compare its detected audio segments timings in recording 
 Sometimes samples rendered and in right order but delayed slightly.
 If timings do not matches, check that current segment is in line with two adjacent segments.
 
-### Random Access Tests
+#### Random Access Tests
 Expected mezzanine audio signal is calculate from random access point till the end.
 
-### Splicing tests
+#### Splicing tests
 Expected mezzanine audio signal is calculated based on playout parameter.
 
 ### The playback duration of the playback matches expected duration
@@ -153,10 +151,10 @@ Calculate detected audio duration. Measurement starts from the beginning of firs
         actual_playback_duration = ASn - ASa + audio_sample_length
         actual_playback_duration == expected_track_duration +/- tolerance
 
-### Random Access Tests
+#### Random Access Tests
 Expected duration is calculate from random access point till the end.
 
-### Splicing tests
+#### Splicing tests
 Expected duration is calculate from playout parameter.
 
 ### The start-up delay should be sufficiently low, i.e., TR [k, 1] – Ti < TSMax
@@ -198,4 +196,3 @@ Calculate offsets of detection time and media time for each audio segment.
 
 3. Check for A/V sync within the tolerance
 Find the matching audio and video based on the same media time the differences should be less than an audio sample length if longer the matches not found ignore the audio samples which failed to find matching audio where the sync is not measurable.
-
