@@ -117,7 +117,7 @@ The current time checks for "playing", "play", "current time = 0.0" is ignored. 
 ### Measure the time between the successful appending of the first CMAF chunk that exceeded min_buffer_duration and the first media sample being visible or audible. This value shall be compared against render_threshold.
 This observation is similar to start up delay. However, it is measured from appending of the first CMAF chunk, Test Runner signals "appended" event on the successful appending of the first CMAF chunk.
 
-## Audio Observation Algorithms
+## Audio observation algorithms
 This section defines observation algorithms for each audio observation.
 Audio recording is to be made jointly with video via a 3.5mm audio jack (or similar) from a device under test. To make audio observations ffmpeg is used to extract audio wave and save it to a .wav file. The pyaudio library is being used to read audio wave data from the file. The audio data is further trimed to remove the leading and trailing audio by detected position of starting and ending audio segments from the recording.
 
@@ -171,7 +171,7 @@ Detected audio segments timings in recording is checked in "Every sample shall b
 
 ---
 
-## Combined Audio and Video Observation Algorithms
+## Combined audio and video observation algorithms
 This section defines observation algorithms for combined audio and video observation.
 
 ### Every sample for every media type included in the CMAF Presentation duration shall be rendered and shall be rendered in order
