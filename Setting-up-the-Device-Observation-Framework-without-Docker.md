@@ -1,6 +1,6 @@
 The Device Observation Framework can be installed **without Docker** as follows.
 
-## Installation
+## Pre-requisites
 
 The Observation Framework can be installed on the same machine as the Test Runner or on a different PC within the local network. The Test Runner should be accessible via a URL or IP address. Test Runner is deployed as a service running inside a Docker container.
 
