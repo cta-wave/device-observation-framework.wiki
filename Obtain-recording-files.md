@@ -27,7 +27,7 @@ Once the camera/device are set up, *DO NOT* change or alter settings during the 
 Note: Minimizing time between the start of recording and when the pre-test QR code shows up
 helps Device Observation Framework to process faster and give test results quicker.
 
-### **Clear capture example:**
+### **Clear capture example**
 ![good_capture_example](https://github.com/user-attachments/assets/4aed1038-3c41-4b47-ac44-19e7fbe459a7)
 
 ### **Examples of good and bad captures**
