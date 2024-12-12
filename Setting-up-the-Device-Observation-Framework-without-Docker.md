@@ -31,7 +31,7 @@ To add to or modify the System Environment Variables.
 * Select "New" again for each new Path you wish to add. 
 * When done, close the Environment Variables screens AND the Windows PowerShell/Terminal to ensure the Paths are updated.
 
-## Installing Required Libraries
+## Installing required libraries
 
 The Observation Framework requires the 'zbar' barcode reader library to be installed. On Linux this will require a user
 with 'sudo' privilege, and on Windows with Administrator privilege.
