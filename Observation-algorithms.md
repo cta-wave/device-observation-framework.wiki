@@ -9,7 +9,7 @@ The pyzbar library is used to read embedded QR codes. Recording shall be taken a
 * A FIXED arbitrary value equivalent to calculate a half of the recording frame: CAMERA_FRAME_ADJUSTMENT = 0.5
 * tolerance = 20ms
 
-#### Every frame shall be rendered and the samples shall be rendered in increasing presentation time order
+**Every frame shall be rendered and the samples shall be rendered in increasing presentation time order**
 1. check the first frame is rendered.
 
         QRa.mezzanine_frame_num == 1
@@ -31,7 +31,7 @@ The pyzbar library is used to read embedded QR codes. Recording shall be taken a
         for QRb to QRn:
             QR[i-1].mezzanine_frame_num + 1 == QR[i].mezzanine_frame_num
 
-### Switching and Splicing test
+**Switching and Splicing test**
 1. Check the first sample is rendered.
 2. Check the last sample is rendered.
 3. Based on playout parameter work out the switching and splicing point.
