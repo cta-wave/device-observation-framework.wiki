@@ -20,6 +20,8 @@ This section describes how to test your camera is suitable to be used for WAVE a
     * Video is clearly captured at around 120fps and 1080p Full HD.
     * Audio is 48kHz and 16-bit.
 
+⚠️ You **must** use the same method of audio connection from the PC playing the A/V sync test media to the camera as you will use for recording the actual WAVE tests from the Device Under Test (DUT) to the camera e.g. if you use a 3.5mm audio cable to record the A/V sync test, you must use a 3.5mm cable to record audio from the DUT to the camera.
+
 ## Automated calibration
 ### Running calibration script
 `camera_calibration_helper.py` is a script that automates the manual camera calibration process. It takes a test media recording as an input and generates calibration information such as PASS|WARNING|ERROR, and the average offset in milliseconds. Run the script as follows:
