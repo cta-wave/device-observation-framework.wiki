@@ -78,7 +78,7 @@ Both can also be found by clicking on the "Code" tab at the top of the Device Ob
 
 ## Installing the required Python packages
 
-⚠️ Prior to running the install script, **Python version 3.10 or later** and **pip version 3** must be installed and on the execution PATH.
+⚠️ Prior to running the install script, **Python version 3.9 or later** and **pip version 3** must be installed and on the execution PATH.
 On Windows, add the Paths to Python to the system environment variables if they were not added during the installation. 
 
 **On Linux and Mac OS** systems, prior to each user using the Observation Framework for the first time, run:
@@ -145,7 +145,7 @@ OR
 ```
 python3 observation_framework.py --input <file>
 ```
-(N.B. Python version must be 3.10 or greater)
+(N.B. Python version must be 3.9 or greater)
 
 ```--calibration <file>``` option can be added for audio / audio-video tests. For more details see [How-to-calibrate-your-camera](https://github.com/cta-wave/device-observation-framework/wiki/How-to-calibrate-your-camera-for-in-sync-recording)
 
