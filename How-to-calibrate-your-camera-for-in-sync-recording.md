@@ -20,7 +20,7 @@ This page describes how to test your camera is suitable to be used for WAVE audi
     * Video is clearly captured at around 120fps and 1080p Full HD.
     * Audio is 48kHz and 16-bit.
 
-⚠️ You **must** use the same method of audio connection from the PC playing the A/V sync test media to the camera as you will use for recording the actual WAVE tests from the Device Under Test (DUT) to the camera e.g. if you use a 3.5mm audio cable to record the A/V sync test, you must use a 3.5mm cable to record audio from the DUT to the camera.
+⚠️ Please try to use the same audio connection method from the PC (recording the A/V sync test media) to the camera that you will use for recording the actual WAVE tests from the Device Under Test (DUT) to the camera. However, you can use a 3.5mm audio cable for the A/V sync calibration test, as the PC does not support HDMI ARC. When HDMI ARC is properly configured, there should be no latency difference between the recording methods.
 
 ## Automated calibration
 ### Running calibration script
