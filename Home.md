@@ -8,6 +8,8 @@ Welcome to the Device Observation Framework Wiki!
 
 * [Obtain recording files](https://github.com/cta-wave/device-observation-framework/wiki/Obtain-recording-files)
 
+* [Configuration](https://github.com/cta-wave/device-observation-framework/wiki/Internal-configuration-for-the-Observation-Framework)
+
 * [Debugging the Observation Framework](https://github.com/cta-wave/device-observation-framework/wiki/Debugging-the-Observation-Framework)
 
 * [Debugging observation failures](https://github.com/cta-wave/device-observation-framework/wiki/Debugging-Observation-Failures)
