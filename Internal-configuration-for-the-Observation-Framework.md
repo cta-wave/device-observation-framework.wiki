@@ -44,7 +44,7 @@ Note, each audio segment is 20ms.
 | `splice_start_segment_num_tolerance` | 0       | number | Number of audio segments allowed to be skipped at the start of splice point. |
 | `splice_end_segment_num_tolerance`   | 0       | number | Number of audio segments allowed to be skipped at the end of splice point.   |
 
-### Audio and Video tolerances
+## Audio and Video tolerances
 | Name                                | Default | Unit         | Description                                                                  |
 | ----------------------------------- | ------- | ------------ | ---------------------------------------------------------------------------- |
 | `earliest_sample_alignment_tolerance` | 80      | milliseconds | Allowable time difference between video and audio streams at the start of video and audio playback. |
