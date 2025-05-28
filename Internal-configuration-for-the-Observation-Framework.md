@@ -4,7 +4,7 @@ This page explains the internal configurations of the Device Observation Framewo
 | Name                      | Default Value                | Description                                                                               |
 | ------------------------- | ---------------------------- | ----------------------------------------------------------------------------------------- |
 | `test_runner_url`         | http://localhost:8000/_wave/ | URL endpoint used to access the Test Runner API.                            |
-| `sort_input_files_by`       | filename                     | How input filenames within a folder are sorted—either by `filename` or by `timestamp`. |
+| `sort_input_files_by`       | filename                     | How input filenames within a folder are sorted - either by `filename` or by `timestamp`. |
 | `log_file_path`             | logs                         | Sub-directory for log files, relative to the observation_platform directory.|
 | `result_file_path`          | results                      | Sub-directory for result files, relative to the observation_platform directory. |
 | `audio_mezzanine_file_path` | audio_mezzanine              | Sub-directory for audio mezzanine files, relative to the observation_platform directory. |
