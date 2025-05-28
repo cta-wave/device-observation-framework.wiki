@@ -52,7 +52,7 @@ Note, each audio segment is 20ms.
 | `av_sync_end_tolerance`               | 1000    | milliseconds | Duration at the end of playback during which audio-video synchronization checks are skipped. |
 | `av_sync_pass_rate`                   | 95      | percent      | Percentage of playback sessions where audio and video remain within acceptable synchronization limits. |
 
-# Calibration
+# Capture device audio-video calibration
 | Name                 | Default | Unit         | Description                                                                  |
 | -------------------- | ------- | ------------ | ---------------------------------------------------------------------------- |
 | `flash_and_beep_count` | 60      | milliseconds | Number of flash-and-beep pairs included in the test stream for automated calibration. |
