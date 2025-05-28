@@ -47,7 +47,7 @@ Note, each audio segment is 20ms.
 ### Audio and Video tolerances
 | Name                                | Default | Unit         | Description                                                                  |
 | ----------------------------------- | ------- | ------------ | ---------------------------------------------------------------------------- |
-| `earliest_sample_alignment_tolerance` | 60      | milliseconds | Allowable time difference between video and audio streams at the start of video and audio playback. |
+| `earliest_sample_alignment_tolerance` | 80      | milliseconds | Allowable time difference between video and audio streams at the start of video and audio playback. |
 | `av_sync_start_tolerance`             | 1000    | milliseconds | Duration at the start of playback during which audio-video synchronization checks are skipped. |
 | `av_sync_end_tolerance`               | 1000    | milliseconds | Duration at the end of playback during which audio-video synchronization checks are skipped. |
 | `av_sync_pass_rate`                   | 95      | percent      | Percentage of playback sessions where audio and video remain within acceptable synchronization limits. |
