@@ -1,10 +1,10 @@
-# Setup and configuration
+## Setup and configuration
 
 * [Installing the Device Observation Framework without Docker](https://github.com/cta-wave/device-observation-framework/wiki/Installing-the-Device-Observation-Framework-without-Docker)
 
 * [Configuration](https://github.com/cta-wave/device-observation-framework/wiki/Internal-configuration-for-the-Observation-Framework)
 
-# Recording
+## Recording
 
 * [How to calibrate your camera for in sync recording](https://github.com/cta-wave/device-observation-framework/wiki/How-to-calibrate-your-camera-for-in-sync-recording)
 
@@ -12,7 +12,7 @@
 
 * [Obtain recording files](https://github.com/cta-wave/device-observation-framework/wiki/Obtain-recording-files)
 
-# Debugging
+## Debugging
 
 * [Debugging the Observation Framework](https://github.com/cta-wave/device-observation-framework/wiki/Debugging-the-Observation-Framework)
 
@@ -20,6 +20,6 @@
 
 * [Observation Algorithms](https://github.com/cta-wave/device-observation-framework/wiki/Observation-Algorithms)
 
-# Advanced
+## Advanced
 
 * [Adding support for new tests to the Observation Framework](https://github.com/cta-wave/device-observation-framework/wiki/Adding-Support-for-New-Tests-to-the-Observation-Framework)
