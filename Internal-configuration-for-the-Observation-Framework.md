@@ -28,7 +28,7 @@ This page explains the internal configurations of the Device Observation Framewo
 ### video tolerances
 | Name                                | Default | Unit   | Description                                                                |
 | ----------------------------------- | ------- | ------ | -------------------------------------------------------------------------- |
-| start_frame_num_tolerance           | 0       | number | Number of video frames allowed to be skipped at the start of playback.     |
+| start_frame_num_tolerance           | 1       | number | Number of video frames allowed to be skipped at the start of playback.     |
 | end_frame_num_tolerance             | 0       | number | Number of video frames allowed to be skipped at the end of playback.       |
 | mid_frame_num_tolerance             | 10      | number | Number of video frames allowed to be skipped in the middle of playback.    |
 | splice_start_frame_num_tolerance    | 0       | number | Number of video frames allowed to be skipped at the start of splice point. |
@@ -39,7 +39,7 @@ This page explains the internal configurations of the Device Observation Framewo
 Each audio segment is 20 ms long.
 | Name                               | Default | Unit   | Description                                                                  |
 | ---------------------------------- | ------- | ------ | ---------------------------------------------------------------------------- |
-| start_segment_num_tolerance        | 3       | number | Number of audio segments allowed to be skipped at the start of playback.     |
+| start_segment_num_tolerance        | 4       | number | Number of audio segments allowed to be skipped at the start of playback.     |
 | end_segment_num_tolerance          | 4       | number | Number of audio segments allowed to be skipped at the end of playback.       |
 | mid_segment_num_tolerance          | 10      | number | Number of audio segments allowed to be skipped in the middle of playback.    |
 | splice_start_segment_num_tolerance | 0       | number | Number of audio segments allowed to be skipped at the start of splice point. |
