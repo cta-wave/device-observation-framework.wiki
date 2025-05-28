@@ -1,6 +1,6 @@
 This page explains the internal configurations of the Device Observation Framework, which are managed in [config.ini](https://github.com/cta-wave/device-observation-framework/blob/main/config.ini)
 
-# General configurations
+# General
 | Name                      | Default Value                | Description                                                                               |
 | ------------------------- | ---------------------------- | ----------------------------------------------------------------------------------------- |
 | `test_runner_url`         | http://localhost:8000/_wave/ | URL endpoint used to access the Test Runner API.                            |
