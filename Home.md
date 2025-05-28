@@ -1,3 +1,4 @@
+# Welcome to the Device Observation Framework Wiki!
 ## Setup and configuration
 
 * [Installing the Device Observation Framework without Docker](https://github.com/cta-wave/device-observation-framework/wiki/Installing-the-Device-Observation-Framework-without-Docker)
