@@ -21,6 +21,8 @@
 
 * [Observation Algorithms](https://github.com/cta-wave/device-observation-framework/wiki/Observation-Algorithms)
 
+* [Testing Limitations and Edge Cases](https://github.com/cta-wave/device-observation-framework/wiki/Testing-Limitations-and-Edge-Cases-in-the-Observation)
+
 ## Advanced
 
 * [Adding support for new tests to the Observation Framework](https://github.com/cta-wave/device-observation-framework/wiki/Adding-Support-for-New-Tests-to-the-Observation-Framework)
