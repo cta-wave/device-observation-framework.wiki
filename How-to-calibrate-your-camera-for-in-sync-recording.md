@@ -4,11 +4,11 @@ This page describes how to test your camera is suitable to be used for WAVE audi
 * Ensure you have followed the audio set-up instructions [here](https://github.com/cta-wave/device-observation-framework/wiki/How-to-jointly-record-audio-and-video-(audio-only-%C2%A78-tests-and-%C2%A79-tests)).
 * To test that the camera can capture audio and video in-sync you will need:
     * A/V sync test media with “flashes” and “beeps” available to download from: [test media](https://dash-large-files.akamaized.net/WAVE/assets/60Hz_SYNC_MEDIA_h264_aac_60s.mp4)
-    * The following tools installed on you PC:
+    * The following tools installed on your PC:
         * [ffmpeg](https://ffmpeg.org/download.html) – to process the video to individual frames.
         * [MediaInfo](https://mediaarea.net/en/MediaInfo) – to check the precise frame rate of the recording.
-        * [ffplay](https://ffmpeg.org/download.html) – for playing the test media. This is part of ffmepg package, installing ffmpeg will be default install ffplay.
-        * [Sonic Visualizer](https://www.sonicvisualiser.org/download.html) – audio processing tool to detect the time at which the beeps occur.
+        * [ffplay](https://ffmpeg.org/download.html) – for playing the test media. This is part of the ffmpeg package and is installed with it.
+        * [Sonic Visualiser](https://www.sonicvisualiser.org/download.html) – audio processing tool to detect the time at which the beeps occur.
 * Ensure that no other programs are running on the PC while playing the test media. This helps prevent any synchronization issues that might be caused by the media player or the PC's performance.
 * Set the audio volume of the PC to a high level to ensure clear recording through its wired output.
 * Connect the camera to a power supply or ensure it is fully charged (if running on battery).
@@ -20,7 +20,7 @@ This page describes how to test your camera is suitable to be used for WAVE audi
     * Video is clearly captured at around 120fps and 1080p Full HD.
     * Audio is 48kHz and 16-bit.
 
-⚠️ [IMPORTANT] Maintaining the same audio connection method is critical, as different connections could introduce varying offsets. It is crucial to maintain consistency in the audio connection method from the PC playing the A/V sync test media to the camera, as well as during the actual WAVE tests from the Device Under Test (DUT) to the camera. For example, if a 3.5mm audio cable is used for the A/V sync test, the same 3.5mm cable should be used for recording audio from the DUT to the camera. While over the air recording is used for capturing test when same over the air calibration should be used.
+⚠️ Use the same audio connection method for calibration as for the WAVE tests, because different connections can introduce different offsets. The connection from the PC playing the A/V sync test media to the camera should match the connection from the Device Under Test (DUT) to the camera during the WAVE tests. For example, if a 3.5mm audio cable is used for the A/V sync test, the same 3.5mm cable should be used for recording audio from the DUT to the camera. If audio is recorded over the air during the WAVE tests, the calibration should also be recorded over the air.
 
 ## Automated calibration
 ### Running calibration script
@@ -48,12 +48,12 @@ beep_threshold = 0.3
 Manual checks are useful to debug when `camera_calibration_helper.py` is unable to detect flashes and beeps correctly.
 
 ### Process video
-Follow the following steps to process video to check where the flashes are captured and calculate time in recording. Ignore the flash at the beginning of the recording (at 0 second in test media), because some players might have issue to playback the first flash correctly. 
+Follow these steps to find where the flashes are captured and calculate their time in the recording. Ignore the flash at the beginning of the recording (at 0 seconds in the test media), because some players may not play the first flash correctly.
 * Use ffmpeg to extract the frames in the recording to images (png format) with the following command:
 ```shell
     ffmpeg -i .\<file_name>.MP4 -vsync 0 %04d.png
 ```
-* Open the file explore that contains extracted images and locate to the images where "flash" is captured. When the "flash" is captured, the image changes from black to grey to bright white then back to grey to black.
+* Open the folder that contains the extracted images and find the images where the "flash" is captured. When the "flash" is captured, the image changes from black to grey to bright white then back to grey to black.
 * Find the first image with grey and note the file name (frame number) e.g. 234 in the capture below.
 ![image](https://github.com/cta-wave/device-observation-framework/assets/59022223/1609b723-8fcd-495d-b1f3-c366efdc134a)
 * Repeat for at least 3 flashes in consecutive order (ensuring you do not miss any), each time noting the starting "grey" frame number.
@@ -67,12 +67,12 @@ Follow the following steps to process video to check where the flashes are captu
         * _flash_time	= (234-1) X 1001 / 120_
                 	_= 1944ms_
 
-**NOTE:** Perform this calculation for each of the flashes identified in step 1.
+**NOTE:** Perform this calculation for each of the flashes identified above.
 
 ### Process audio
-Follow the following steps to process audio to check where the beeps are captured and calculate time in recording. Ignore the beep at the beginning (at 0 second in test media), because some players might have issue to playback first beep correctly at the beginning.
-* Open the recording file in Sonic Visualizer. 
-* Process only the left channel which is in the top half of the Sonic Visualizer window (see next slide).
+Follow these steps to find where the beeps are captured and their time in the recording. Ignore the beep at the beginning (at 0 seconds in the test media), because some players may not play the first beep correctly.
+* Open the recording file in Sonic Visualiser.
+* Process only the left channel, which is in the top half of the Sonic Visualiser window (see the image below).
 * Find the start of the audio wave for the "beep" and note down the time.
 
 **NOTE:** You can zoom in to see the exact time.
@@ -82,14 +82,14 @@ Follow the following steps to process audio to check where the beeps are capture
 ![image](https://github.com/cta-wave/device-observation-framework/assets/59022223/5aafa459-3af4-4564-beef-3e2ff38b372c)
 
 ### Calculate offset 
-* Finally, calculate the offset between the beep time (from step 3) and the flash time (from step 2.b.).
+* Finally, calculate the offset between the beep time (from Process audio) and the flash time (from Process video).
     * _offset (ms) = beep_time - flash_time_
-* The offset should be within the tolerance [-120,40]ms.
+* See [Pass or Fail](#pass-or-fail) below for the accepted range.
 * Repeat it for at least 2 more flash and beep pairs in consecutive order. 
 * In the example:
-    * _Offset_1 = 1944 – 1971 = -27ms (within tolerance)_
-    * _Offset_2 = 2911 – 2961 = -50ms (within tolerance)_
-    * _Offset_3 = 3912 – 3951 = -39ms (within tolerance)_
+    * _Offset_1 = 1971 – 1944 = 27ms_
+    * _Offset_2 = 2961 – 2911 = 50ms_
+    * _Offset_3 = 3951 – 3912 = 39ms_
     * … …
 
 ## Pass or Fail?
@@ -97,8 +97,8 @@ Follow the following steps to process audio to check where the beeps are capture
 * Automated calibration will give detailed information of `PASS|ERROR|WARNING` with an explanatory message.
 * The first and last flash/beep pairs can be ignored, as some players or PCs may have issues with the beginning and end of playback.
 * The average offset must be within the maximum tolerance of ±200ms. If the offset exceeds this tolerance, the camera cannot be used.
-* The average offset should be within a small tolerance of ±20ms for the camera to be considered good.
-* An average offset between ±20ms and ±200ms is acceptable for the camera, as long as the offset is applied to the observation framework.
+* The average offset should be within a small tolerance of ±40ms for the camera to be considered good.
+* An average offset between ±40ms and ±200ms is acceptable for the camera, as long as the offset is applied to the observation framework.
 * If not all flash/beep pairs are captured together (e.g., missing flashes or beeps), the camera can still be used, but it may cause issues.
 * **If your camera fails:**
     * Play the recording back to check if there are any system sounds (notifications from emails etc.) recorded at the point of failure. 

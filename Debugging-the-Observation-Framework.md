@@ -1,4 +1,4 @@
-This section provide information about debugging the Device Observation Framework.
+This page provides information about debugging the Device Observation Framework.
 
 The Device Observation Framework must be run with access to the Test Runner so that it can send the observation results to it. To help debugging there is an option to run the Observation Framework in debugging mode without access to the Test Runner; in this case the observation results will be saved in a local folder.  
 
@@ -6,7 +6,7 @@ The Device Observation Framework must be run with access to the Test Runner so t
 
 **NOTE**
 
-Running the Observation Framework in debugging mode should be used carefully and only for debugging purpose.
+Running the Observation Framework in debugging mode should be used carefully and only for debugging purposes.
 
 ---
 
@@ -35,8 +35,8 @@ python observation_framework.py --input <recording_file> --mode debug --log debu
 ```
 
 ## Observation Framework results and logs
-When running Observation Framework in debugging mode the results will be saved under local directory in "results" folder and debugging logs will be saved under "logs" folder.
-"qr_code_list.csv" contains full detected QR code information which is useful for debugging.
+When running Observation Framework in debugging mode the results will be saved in "results/<session_token>/" and the logs in "logs/<session_token>/".
+"qr_code_list.csv" is written only when the debug log is enabled (`--log debug`). It contains full detected QR code information, which is useful for debugging.
 
 The following information can be found from the QR code log csv file:
 
@@ -46,4 +46,4 @@ The following information can be found from the QR code log csv file:
 * Location: QR code position related to the captured screen.
 * Session ID, Test ID: Unique hex code of session ID and test ID which are detected from pre-test QR code. This information is from test runner. 
 
-Observation algorithms are documented here https://github.com/cta-wave/device-observation-framework/wiki/Observation-Algorithms to help debugging. For any missing QR code detection user will need to check from the recording file.
+Observation algorithms are documented here https://github.com/cta-wave/device-observation-framework/wiki/Observation-algorithms to help debugging. For any missing QR code detection user will need to check from the recording file.

@@ -5,7 +5,7 @@ The pyzbar library is used to read embedded QR codes. Recording shall be taken a
 * Detected Mezzanine QR codes: [QRa, QRb, QRc .... QRn]
 * Sample duration in ms of recording: Dr = 1000ms / camera_frame_rate
 * Delay in QR creation on Test Runner (extracted from T.R. QR code): d
-* Maximum permitted startup delay (CTA-2003: 120ms): TSMax
+* Maximum permitted startup delay (CTA-5003-C clause 8.2.3: 1000ms): TSMax
 * A FIXED arbitrary value equivalent to calculate a half of the recording frame: CAMERA_FRAME_ADJUSTMENT = 0.5
 * tolerance = 20ms
 
@@ -117,17 +117,17 @@ This observation is similar to start up delay. However, it is measured from appe
 
 ## Audio observation algorithms
 This section defines observation algorithms for each audio observation.
-Audio recording is to be made jointly with video via a 3.5mm audio jack (or similar) from a device under test. To make audio observations ffmpeg is used to extract audio wave and save it to a .wav file. The pyaudio library is being used to read audio wave data from the file. The audio data is further trimed to remove the leading and trailing audio by detected position of starting and ending audio segments from the recording.
+Audio recording is to be made jointly with video via a 3.5mm audio jack (or similar) from a device under test. To make audio observations ffmpeg is used to extract audio wave and save it to a .wav file. Python's wave module is used to read the audio data from the file. The audio data is further trimmed to remove the leading and trailing audio by detected position of starting and ending audio segments from the recording.
 
 Audio mezzanine is cut into small segments in 20ms. Cross-correlation is used to compare mezzanine with recording and obtain offset timings for each segment from recording. To speed up the calculation only check in the expected neighbourhood of the segment, 500ms sample is taken from the recording file on expected position, instead of finding matches with whole recording file.
 
 * Detected audio segments timings in recording: [ASa, ASb, ASc .... ASn] where ASa=0ms
 * Audio media time: [ASa.media_time = 0ms, ASb.media_time = 20ms, ASc.media_time = 40ms .... ASn.media_time = 20ms*i]
 * Audio segment length: audio_sample_length = 20ms
-* Maximum permitted startup delay (CTA-2003: 120ms): TSMax
+* Maximum permitted startup delay (CTA-5003-C clause 8.2.3: 1000ms): TSMax
 * A FIXED arbitrary value equivalent to calculate a half of the recording frame: CAMERA_FRAME_ADJUSTMENT = 0.5
 * tolerance = 20ms
-* Audio-Video Synchronization tolerance: av_sync_tolerance = [40, -120](CTA-2003)
+* Audio-Video Synchronization tolerance: av_sync_tolerance = +40ms / -120ms (CTA-5003-C clause 9.2.5.4). Positive means audio leads video and negative means audio lags, as in ITU-R BT.1359-1.
 
 ### Every sample shall be rendered and the samples shall be rendered in increasing presentation time order
 For each audio segment compare its detected audio segments timings in recording with its media time. If timings match, then report the pass.
@@ -139,7 +139,7 @@ Sometimes samples rendered and in right order but delayed slightly.
 If timings do not matches, check that current segment is in line with two adjacent segments.
 
 #### Random Access Tests
-Expected mezzanine audio signal is calculate from random access point till the end.
+Expected mezzanine audio signal is calculated from random access point till the end.
 
 #### Splicing tests
 Expected mezzanine audio signal is calculated based on playout parameter.
@@ -152,10 +152,10 @@ Calculate detected audio duration. Measurement starts from the beginning of firs
         actual_playback_duration == expected_track_duration +/- tolerance
 
 #### Random Access Tests
-Expected duration is calculate from random access point till the end.
+Expected duration is calculated from random access point till the end.
 
 #### Splicing tests
-Expected duration is calculate from playout parameter.
+Expected duration is calculated from playout parameter.
 
 ### The start-up delay should be sufficiently low, i.e., TR [k, 1] – Ti < TSMax
 start_up_delay is calculated on first detected audio segment after play(). 
@@ -187,7 +187,7 @@ This is not applicable to audio. Only video observation is made.
 ### The presentation starts with the earliest video sample and the audio sample that corresponds to the same presentation time
 Check earliest video sample presentation time matches with HTML starting presentation time. And checks that earliest audio sample presentation time matches the earliest video sample presentation time.
 
-### Audio-Video Synchronization: The mediaTime of the presented audio sample matches the one reported by the video currentTime value within the tolerance of +40 mS / -120 mS
+### Audio-Video Synchronization: The presented audio sample that has the same mediaTime as the video sample is presented jointly within the tolerance of +40 ms / -120 ms
 1. Calculate video offset
 Calculate mean detection time based on 1st and last QR code detection time. For 1st frame it might be rendered before play so take the last detection time while for last frame it might rendered after play stopped so take the first detection time. Calculate offset of detection time and media time for each detection frames. Clean up the offsets to smooth out the video detection limitations.
 
@@ -196,3 +196,7 @@ Calculate offsets of detection time and media time for each audio segment.
 
 3. Check for A/V sync within the tolerance
 Find the matching audio and video based on the same media time the differences should be less than an audio sample length if longer the matches not found ignore the audio samples which failed to find matching audio where the sync is not measurable.
+
+The offset of each matched sample is the video offset minus the audio offset, so it is positive when audio leads video and negative when audio lags. A sample is in sync when its offset is between -120ms and +40ms.
+
+Only samples between `av_sync_start_tolerance` after the audio start and `av_sync_end_tolerance` before the audio end are checked. The pass rate is the in-sync samples as a percentage of the matched samples in that range, and the observation passes when it reaches `av_sync_pass_rate`. The result also reports coverage (matched samples against the samples expected in the range), the number of samples with audio leading or lagging beyond the tolerance, and the median and range of the offsets. Coverage is reported only and does not affect the result.

@@ -14,14 +14,16 @@ Make sure that the command line or PowerShell that is used for running the Obser
 
 There are a number of points in these instructions that will direct you to add the necessary path(s) to Windows System Variables under the PATH entry.
 
-You will need to add the Path(s) to the folder(s) that will contain the WAVE Test Suite files you will create, Python, Docker Desktop, ZBar and any others as noted in these instructions, so the system knows where to find them. There may be additional Paths required. 
+You will need to add the Path(s) to the folder(s) that will contain the WAVE Test Suite files you will create, Python, ZBar and any others as noted in these instructions, so the system knows where to find them. There may be additional Paths required. 
 
 When a command returns an error such as "file not found" check to see if the Path is in the Environment System Variables under "PATH". If not, add the missing Path. 
 
-To add to or modify the System Environment Variables. 
+General points for Windows:
 1.	Follow the instructions in the various ReadMe files for Windows, not Unix/Linux or Mac OS X.
-2.	Run all commands using Windows PowerShell/Terminal. Do not run them using Bash in a Linux terminal. 
-3.	If a command in Windows PowerShell/Terminal stalls or hangs up, use <Control + C> to gracefully exit. 
+2.	Run all commands using Windows PowerShell/Terminal. Do not run them using Bash in a Linux terminal.
+3.	If a command in Windows PowerShell/Terminal stalls or hangs up, use <Control + C> to gracefully exit.
+
+To add to or modify the System Environment Variables:
 
 * Search for "Edit System Environmental Variables" in the search bar. 
 * Select "Environment Variables"
@@ -42,9 +44,9 @@ https://sourceforge.net/projects/zbar/files/zbar/0.10/zbar-0.10-setup.exe/downlo
 ```
 ⚠️ If you see an 'ImportError' when importing zbar on Windows you will most likely need the [Visual C++ Redistributable Packages for Visual Studio 2013](https://www.microsoft.com/en-US/download/details.aspx?id=40784). Install 'vcredist_x64.exe' if using 64-bit Python, 'vcredist_x86.exe' if using 32-bit Python.
 
-After installation of zbar, [add the PATH](https://github.com/cta-wave/device-observation-framework/wiki/Setting-up-the-Device-Observation-Framework-without-Docker/_edit#updating-system-environment-for-windows) to the system environment variables.
+After installation of zbar, [add the PATH](#updating-system-environment-for-windows) to the system environment variables.
 
-Also install ffmpeg and [add the PATH](https://github.com/cta-wave/device-observation-framework/wiki/Setting-up-the-Device-Observation-Framework-without-Docker/_edit#updating-system-environment-for-windows) to the system environment variables.
+Also install ffmpeg and [add the PATH](#updating-system-environment-for-windows) to the system environment variables.
 
 
 
@@ -68,7 +70,7 @@ sudo apt-get install portaudio19-dev python3-pyaudio
 
 ## Obtaining the Observation Framework
 
-Clone [this](https://github.com/cta-wave/device-observation-framework) GitHub repository to the same machine/VM as the Test Runner installation.
+Clone [this](https://github.com/cta-wave/device-observation-framework) GitHub repository to the machine that will run the Observation Framework.
 
 OR 
 
@@ -78,7 +80,7 @@ Both can also be found by clicking on the "Code" tab at the top of the Device Ob
 
 ## Installing the required Python packages
 
-⚠️ Prior to running the install script, **Python version 3.9 or later** and **pip version 3** must be installed and on the execution PATH.
+⚠️ Prior to running the install script, **Python version 3.12** (3.10 at the minimum, and not 3.14 or later, which the pinned numpy does not support) and **pip version 3** must be installed and on the execution PATH.
 On Windows, add the Paths to Python to the system environment variables if they were not added during the installation. 
 
 **On Linux and Mac OS** systems, prior to each user using the Observation Framework for the first time, run:
@@ -92,9 +94,9 @@ cd <full path to device-observation-framework>
 
 ```shell
 cd <full path to device-observation-framework>
-install_win.bat
+.\install_win.bat
 ```
-⚠️ Ensure you use Windows PowerShell is for the above commands.
+⚠️ Use Windows PowerShell for the above commands.
 The device-observation-framework folder may also be named device-observation-framework-main
 
 ## Downloading Audio Mezzanine content 
@@ -103,26 +105,24 @@ It is important to download the correct Audio Mezzanine content.
 
 The Observation Framework requires the Audio Mezzanine files to compare with the recorded audio. The Audio Mezzanine content is not part of the repository and must be downloaded prior to running any audio observations.
 
-The script always downloads the latest release of the Audio Mezzanine; if the user wants to download a previous release, then mezzanine_database.json can be modified manually to point to the required location.
+The script downloads the Audio Mezzanine release set in `download_mezzanine.py` (currently v4.0.0).
 
-**Downloading the latest mezzanine content**
+**Downloading the mezzanine content**
 
 Navigate to the audio_mezzanine folder and run:
-```
-shell
-sudo ./import_audio_mezzanine.sh
+```shell
+./import_audio_mezzanine.sh
 ```
 **On Windows** systems, run:
 ```shell
-./import_audio_mezzanine.bat
+.\import_audio_mezzanine.bat
 ```
-The shell script creates a local copy of mezzanine_database.json. This json file contains the location of the mezzanine content that is then downloaded using download_mezzanine.py.
+The script runs download_mezzanine.py, which downloads mezzanine_database.json (the list of mezzanine content and its location) and then the content it lists. Each run deletes and re-downloads mezzanine_database.json, so local edits to that file are overwritten.
 
-**Downloading a previous mezzanine release**
+**Downloading a different mezzanine release**
 
-Edit mezzanine_database.json to point to the desired mezzanine location. The Python script can then be run directly to download the content:
-```
-shell
+Change the `db_json_url` value in download_mezzanine.py to point to the required release's audio_mezzanine_database.json, then run the script:
+```shell
 python3 download_mezzanine.py
 ```
 
@@ -136,8 +136,7 @@ To run Device Observation Framework enter:
 
 ⚠️ On Windows, ensure that Windows PowerShell is used.
 
-```
-shell
+```shell
 cd device-observation-framework
 python observation_framework.py --input <file>
 ```
@@ -145,13 +144,12 @@ OR
 ```
 python3 observation_framework.py --input <file>
 ```
-(N.B. Python version must be 3.9 or greater)
+(N.B. Python version must be 3.10 to 3.13. 3.12 is recommended)
 
 ```--calibration <file>``` option can be added for audio / audio-video tests. For more details see [How-to-calibrate-your-camera](https://github.com/cta-wave/device-observation-framework/wiki/How-to-calibrate-your-camera-for-in-sync-recording)
 
 e.g:
-```
-shell
+```shell
 python observation_framework.py --input D:\device-observation-framework-main\recording_file_name.mp4
 ```
 

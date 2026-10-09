@@ -1,4 +1,4 @@
-When new tests are added to the **dcptf-tests** repository, support for these will also need to be added to the Observation Framework.
+When new tests are added to the **dpctf-tests** repository, support for these will also need to be added to the Observation Framework.
 The scale of changes required will depend on how much the new tests diverge from existing tests, as follows.
 
 ## When test and observations are the same as an existing test
@@ -6,7 +6,7 @@ For example, the '*playback-of-encrypted-content*' test uses the same Observatio
 
 To add such a test simply requires adding a new test name mapping to the existing test module and class name in the *"of_testname_map.json"* file. For example:
 
-    "playback-of-encrypted-content.html": [
+    "playback-of-encrypted-content-https.html": [
         "sequential_track_playback",
         "SequentialTrackPlayback"
     ],
@@ -34,9 +34,6 @@ Create a new test code module containing a new test class derived from an existi
         def _get_first_frame_num(self, frame_rate: Fraction) -> int:
             [...]
 
-        def _get_expected_track_duration(self) -> float:
-            [...]
-
 Add the new test name, python module, and class name to the *"of_testname_map.json"* file.
 
 ## When new observations are required
@@ -46,16 +43,26 @@ Create new observation class(es) either derived from an existing observation if 
         def __init__(self, global_configurations: GlobalConfigurations, name: str = None):
             [...]
 
-        def make_observation( self, test_type, mezzanine_qr_codes: List[MezzanineDecodedQr],
-                            _unused, parameters_dict: dict ) -> Dict[str, str]:
+        def make_observation(
+            self,
+            test_type,
+            mezzanine_qr_codes: List[MezzanineDecodedQr],
+            _audio_segments,
+            _test_status_qr_codes,
+            parameters_dict: dict,
+            _observation_data_export_file,
+        ) -> Tuple[Dict[str, str], list, list]:
             [...]
 
 Create a new test code module and class as described above. Implement a *make_observations()* method that calls the required observations and returns a list of pass/fail results. For example:
 
     def make_observations(
         self,
+        audio_test_start_time: int,
+        audio_subject_data: list,
         mezzanine_qr_codes: List[MezzanineDecodedQr],
         test_status_qr_codes: List[TestStatusDecodedQr],
+        observation_data_export_file: str,
     ) -> List[dict]:
         [...]
 
