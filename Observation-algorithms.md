@@ -74,12 +74,10 @@ Devices hold on to the last frame is a mirror image of issue with the first fram
 
 ---
 
-#### Test with waiting in playback
-e.g: Buffer Underrun and Recovery
-Test Runner signals "waiting" status when the waiting occurs. Playback waiting duration is calculated from 1st detection of "waiting" status (waiting_start_time) till it changes back to "playing" (playing_start_time). However, "waiting" status before the playback start should be ignored. Total waiting duration should take into account of the testing limitations, the status QR code detection might be delayed  for 1000/camera_frame_rate. Then expected_track_duration should be adjusted to add detected waiting duration.
+#### Test with waiting or a gap in playback
+e.g: Buffer Underrun and Recovery, Low-Latency: Playback over Gaps, Random Access from One Place in a Stream to a Different Place in the Same Stream
 
-        min_gap_duration += playing_start_time - waiting_start_time - 1000/camera_frame_rate
-        max_gap_duration += playing_start_time - waiting_start_time + 1000/camera_frame_rate
+Playback duration is measured before and after the interruption, so the waiting or gap time is not counted. Frames skipped by a gap or seek are removed from expected_track_duration. Some devices display the first frame after the interruption before playback resumes, so, as with the first frame of playback, it is counted as one frame.
 
 #### Truncated Playback and Restart
 Duration checks for each presentation should be observed separately. Start frames adjustment required for 1st presentation while the ending frame adjustment required for 2nd presentation. Playback duration of presentation one should be more than second_playout_switching_time.

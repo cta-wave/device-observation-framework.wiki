@@ -55,7 +55,6 @@ Also install ffmpeg and [add the PATH](#updating-system-environment-for-windows)
 brew install zbar
 brew install netcat
 brew install ffmpeg
-brew install portaudio
 ```
 
 **For Linux** a typical installation is:
@@ -63,7 +62,6 @@ brew install portaudio
 sudo apt-get install libzbar0
 sudo apt-get install netcat
 sudo apt-get install ffmpeg
-sudo apt-get install portaudio19-dev python3-pyaudio
 ```
 
 **For Unix** exact installations may vary for different Unix variants, see http://zbar.sourceforge.net/.
@@ -80,7 +78,7 @@ Both can also be found by clicking on the "Code" tab at the top of the Device Ob
 
 ## Installing the required Python packages
 
-⚠️ Prior to running the install script, **Python version 3.12** (3.10 at the minimum, and not 3.14 or later, which the pinned numpy does not support) and **pip version 3** must be installed and on the execution PATH.
+⚠️ Prior to running the install script, **Python version 3.14** (3.12 at the minimum) and **pip version 3** must be installed and on the execution PATH.
 On Windows, add the Paths to Python to the system environment variables if they were not added during the installation. 
 
 **On Linux and Mac OS** systems, prior to each user using the Observation Framework for the first time, run:
@@ -144,7 +142,7 @@ OR
 ```
 python3 observation_framework.py --input <file>
 ```
-(N.B. Python version must be 3.10 to 3.13. 3.12 is recommended)
+(N.B. Python version must be 3.12 to 3.14. 3.14 is recommended)
 
 ```--calibration <file>``` option can be added for audio / audio-video tests. For more details see [How-to-calibrate-your-camera](https://github.com/cta-wave/device-observation-framework/wiki/How-to-calibrate-your-camera-for-in-sync-recording)
 
