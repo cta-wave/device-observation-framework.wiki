@@ -45,5 +45,6 @@ The following information can be found from the QR code log csv file:
 * Test Status, Last Action, Current Time, Delay: Test status from Test Runner and HTML current time with delay in generating QR code. The delay is reported on next status QR code. 
 * Location: QR code position related to the captured screen.
 * Session ID, Test ID: Unique hex code of session ID and test ID which are detected from pre-test QR code. This information is from test runner. 
+* Playback Rate: Playback rate of the HTML video element when the status QR code was generated. Empty when the status QR code carries no playback rate.
 
 Observation algorithms are documented here https://github.com/cta-wave/device-observation-framework/wiki/Observation-algorithms to help debugging. For any missing QR code detection user will need to check from the recording file.
